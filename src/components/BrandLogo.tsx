@@ -2,11 +2,11 @@
 
 export function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 via-pink-50 to-amber-100 ring-2 ring-pink-200 shadow-sm">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 select-none">
+      <span className="relative flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 via-pink-50 to-amber-100 ring-2 ring-pink-200 shadow-sm">
         <svg
           viewBox="0 0 48 48"
-          className="h-9 w-9"
+          className="h-7 w-7 sm:h-9 sm:w-9"
           aria-hidden="true"
         >
           {/* Paint palette */}
@@ -34,7 +34,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-heading text-xl font-bold tracking-tight">
+        <span className="font-heading text-lg sm:text-xl font-bold tracking-tight whitespace-nowrap">
           <span className="text-[#DB2777]">S</span>
           <span className="text-[#1D4ED8]">R</span>{" "}
           <span className="bg-gradient-to-r from-[#1D4ED8] via-[#7C3AED] to-[#DB2777] bg-clip-text text-transparent">
@@ -42,7 +42,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
           </span>
         </span>
         {!compact && (
-          <span className="mt-0.5 text-[11px] font-bold tracking-wide text-[#0D9488]">
+          <span className="mt-0.5 hidden sm:block text-[11px] font-bold tracking-wide text-[#0D9488] whitespace-nowrap">
             Little Hands, Big Creativity!
           </span>
         )}

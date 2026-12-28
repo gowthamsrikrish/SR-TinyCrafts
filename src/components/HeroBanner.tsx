@@ -150,12 +150,15 @@ export function HeroBanner() {
             </div>
           </div>
 
-          {/* Floating Badge */}
+          {/* Trust Badge cleanly below collage (no overlap) */}
           <div
             data-img-idx={imgIndex}
-            className="animate-float-slow pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 rounded-full border-4 border-white bg-[#FACC15] px-5 py-2 font-heading text-sm font-bold text-[#1E1B4B] shadow-lg sm:text-base whitespace-nowrap"
+            className="mt-4 flex justify-center"
           >
-            Ready-to-Gift Kits · From ₹30!
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-amber-300 bg-[#FACC15] px-5 py-2 font-heading text-sm font-bold text-[#1E1B4B] shadow-md sm:text-base whitespace-nowrap">
+              <Sparkles className="h-4 w-4 text-[#DB2777]" aria-hidden="true" />
+              Ready-to-Gift Kits · From ₹30!
+            </span>
           </div>
         </div>
       </div>

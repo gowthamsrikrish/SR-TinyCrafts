@@ -101,7 +101,7 @@ function ProductsCatalogInner() {
                 setSortBy(e.target.value as "featured" | "price-asc" | "price-desc")
               }
               aria-label="Sort products"
-              className="min-h-11 rounded-full border-2 border-pink-100 bg-pink-50/50 px-4 text-sm font-bold text-[#1E1B4B] focus:border-[#DB2777] focus:outline-none"
+              className="h-11 rounded-full border-2 border-pink-100 bg-pink-50/50 px-4 text-sm font-bold leading-none text-[#1E1B4B] focus:border-[#DB2777] focus:outline-none"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -159,7 +159,7 @@ function ProductsCatalogInner() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {filtered.map((product) => (
               <ProductCard
                 key={product.id}

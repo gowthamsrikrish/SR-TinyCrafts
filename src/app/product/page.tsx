@@ -79,11 +79,11 @@ function ProductDetailInner() {
         <div className="grid gap-8 rounded-[2rem] border-2 border-pink-100 bg-white p-5 shadow-md sm:p-8 lg:grid-cols-12">
           {/* Gallery */}
           <div className="space-y-3 lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border-2 border-sky-100 bg-sky-50">
+            <div className="overflow-hidden rounded-3xl border-2 border-sky-100 bg-sky-50/60 p-3">
               <img
                 src={getPublicAssetPath(images[selectedImage] || images[0])}
                 alt={product.name}
-                className="aspect-[4/4.3] w-full object-cover"
+                className="aspect-[4/4.3] w-full rounded-2xl object-contain"
               />
             </div>
             {images.length > 1 && (
@@ -158,7 +158,7 @@ function ProductDetailInner() {
                 <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8]">
                   <Tag className="h-3.5 w-3.5" />
                   Bulk Discount: Order {product.bulk_threshold}+ sets for just{" "}
-                  <strong>{formatINR(product.bulk_order_price)}/set</strong>!
+                  <strong>{formatINR(product.bulk_order_price)}/set!</strong>
                 </p>
               )}
             </div>

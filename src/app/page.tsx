@@ -46,29 +46,36 @@ export default function HomePage() {
   );
 
   const mostOrdered = useMemo(
-    () => products.filter((p) => p.is_most_ordered && !p.is_upcoming).slice(0, 8),
+    () => products.filter((p) => p.is_most_ordered && !p.is_upcoming).slice(0, 4),
     [products]
   );
 
   const themeProducts = useMemo(() => {
     const base = products.filter((p) => !p.is_upcoming);
-    if (activeCategorySlug === "all") return base.slice(0, 8);
+    if (activeCategorySlug === "all") return base.slice(0, 4);
     const cat = categories.find((c) => c.slug === activeCategorySlug);
-    if (!cat) return base.slice(0, 8);
+    if (!cat) return base.slice(0, 4);
     return base.filter((p) => p.category_id === cat.id);
   }, [products, categories, activeCategorySlug]);
 
   const returnGifts = useMemo(() => {
     const cat = categories.find((c) => c.slug === "other-return-gifts");
-    return products
-      .filter((p) => !p.is_upcoming && (p.category_id === cat?.id || p.regular_price <= 80))
-      .slice(0, 4);
-  }, [products, categories]);
+    const mostIds = new Set(mostOrdered.map((p) => p.id));
+    const preferred = products.filter(
+      (p) => !p.is_upcoming && !mostIds.has(p.id) && (p.category_id === cat?.id || p.regular_price <= 80)
+    );
+    return (preferred.length >= 4 ? preferred : products.filter((p) => !p.is_upcoming && (p.category_id === cat?.id || p.regular_price <= 80))).slice(0, 4);
+  }, [products, categories, mostOrdered]);
 
   const customisedGifts = useMemo(() => {
     const cat = categories.find((c) => c.slug === "customised-gifts");
     return products
-      .filter((p) => !p.is_upcoming && (p.category_id === cat?.id || p.is_customisable))
+      .filter((p) => !p.is_upcoming && p.category_id === cat?.id)
+      .concat(
+        products.filter(
+          (p) => !p.is_upcoming && p.category_id !== cat?.id && p.is_customisable
+        )
+      )
       .slice(0, 4);
   }, [products, categories]);
 
@@ -109,7 +116,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {mostOrdered.map((product) => (
               <ProductCard
                 key={product.id}
@@ -180,7 +187,7 @@ export default function HomePage() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
               {themeProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -220,7 +227,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {returnGifts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -264,7 +271,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {customisedGifts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -301,12 +308,14 @@ export default function HomePage() {
                 className="craft-card flex flex-col overflow-hidden bg-[#FFFDF5]"
               >
                 {rev.image_url && (
-                  <img
-                    src={getPublicAssetPath(rev.image_url)}
-                    alt={`Feedback from ${rev.customer_name}`}
-                    loading="lazy"
-                    className="h-44 w-full object-cover"
-                  />
+                  <div className="bg-slate-900/5 p-2">
+                    <img
+                      src={getPublicAssetPath(rev.image_url)}
+                      alt={`Feedback from ${rev.customer_name}`}
+                      loading="lazy"
+                      className="h-52 w-full rounded-xl object-contain"
+                    />
+                  </div>
                 )}
                 <div className="flex flex-1 flex-col p-4">
                   <div className="mb-2 flex items-center gap-0.5 text-[#FACC15]">

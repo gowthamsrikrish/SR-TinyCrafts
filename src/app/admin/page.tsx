@@ -277,36 +277,17 @@ export default function AdminPage() {
   if (!isSupabaseConfigured) {
     return (
       <div className="min-h-screen bg-[#FFFDF5] py-16 px-4">
-        <div className="mx-auto max-w-2xl rounded-3xl border-2 border-sky-200 bg-white p-8 shadow-md">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-[#1D4ED8]">
+        <div className="mx-auto max-w-md rounded-3xl border-2 border-pink-100 bg-white p-8 text-center shadow-md">
+          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-[#1D4ED8]">
             <ShieldCheck className="h-6 w-6" />
           </span>
           <h1 className="mt-4 font-heading text-2xl font-bold text-[#1E1B4B]">
-            Admin Dashboard — Connect Supabase to Activate
+            Admin Portal Unavailable
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            The complete Admin Dashboard is ready! To sign in and manage live products,
-            multi-image uploads, dynamic categories, orders, reviews, and Lucky Spin rules:
+            Store administration is currently offline. Please sign in after backend
+            services are connected by the store administrator.
           </p>
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-700">
-            <li>
-              Run <code>supabase/migrations/001_init.sql</code> and{" "}
-              <code>supabase/seed.sql</code> in your Supabase SQL Editor.
-            </li>
-            <li>
-              Create an admin user in Supabase Auth and insert its UUID into{" "}
-              <code>public.admin_users</code>.
-            </li>
-            <li>
-              Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-              <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to your GitHub Actions secrets
-              (or <code>.env.local</code>).
-            </li>
-            <li>
-              Deploy the 3 Edge Functions: <code>create-order</code>,{" "}
-              <code>verify-payment</code>, and <code>spin-wheel</code>.
-            </li>
-          </ol>
         </div>
       </div>
     );

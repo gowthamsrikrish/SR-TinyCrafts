@@ -57,8 +57,8 @@ export function Navbar() {
       </div>
 
       {/* Main Navigation */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 rounded-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 py-2.5 sm:py-3">
+        <Link href="/" className="min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 rounded-xl">
           <BrandLogo />
         </Link>
 
@@ -76,7 +76,7 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Search + Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <form
             onSubmit={handleSearch}
             className="relative hidden md:flex items-center"
@@ -104,19 +104,19 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
             aria-label="Toggle search"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#1D4ED8] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#1D4ED8] md:hidden cursor-pointer"
           >
-            <Search className="h-5 w-5" />
+            <Search className="h-4 w-4" />
           </button>
 
-          {/* WhatsApp Icon */}
+          {/* WhatsApp Icon (desktop/tablet; mobile inside menu) */}
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
             title="Chat on WhatsApp"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#16A34A] text-white shadow-sm transition-transform hover:scale-105 hover:bg-[#15803D]"
+            className="hidden sm:flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#16A34A] text-white shadow-sm transition-transform hover:scale-105 hover:bg-[#15803D]"
           >
             <MessageCircle className="h-5 w-5" />
           </a>
@@ -126,11 +126,11 @@ export function Navbar() {
             type="button"
             onClick={openDrawer}
             aria-label={`Open shopping cart with ${totals.totalSets} sets`}
-            className="relative flex h-11 items-center gap-1.5 rounded-full bg-[#DB2777] px-3.5 text-sm font-bold text-white shadow-sm transition-transform hover:scale-105 hover:bg-[#BE185D] cursor-pointer"
+            className="relative flex h-10 sm:h-11 items-center gap-1 sm:gap-1.5 rounded-full bg-[#DB2777] px-2.5 sm:px-3.5 text-sm font-bold text-white shadow-sm transition-transform hover:scale-105 hover:bg-[#BE185D] cursor-pointer"
           >
-            <ShoppingBag className="h-5 w-5" />
+            <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#FACC15] px-1.5 text-xs font-extrabold text-[#1E1B4B]">
+            <span className="flex h-5 min-w-5 sm:h-6 sm:min-w-6 items-center justify-center rounded-full bg-[#FACC15] px-1 text-[11px] sm:text-xs font-extrabold text-[#1E1B4B]">
               {totals.totalSets}
             </span>
           </button>
@@ -141,7 +141,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-pink-200 bg-pink-50 text-[#DB2777] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-pink-200 bg-pink-50 text-[#DB2777] lg:hidden cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -193,13 +193,16 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/admin/"
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="col-span-2 rounded-xl border border-slate-200 px-4 py-2.5 text-center text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              className="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-bold text-white hover:bg-[#15803D]"
             >
-              Admin Login
-            </Link>
+              <MessageCircle className="h-4 w-4" />
+              Chat on WhatsApp
+            </a>
           </div>
         </nav>
       )}

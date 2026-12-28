@@ -101,11 +101,6 @@ export function Footer() {
                 Terms & Conditions
               </Link>
             </li>
-            <li>
-              <Link href="/admin/" className="text-xs text-slate-400 hover:text-[#1D4ED8]">
-                Admin Dashboard
-              </Link>
-            </li>
           </ul>
         </div>
 
