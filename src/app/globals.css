@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #1d4ed8;
+  --color-brand-blue-dark: #1e3a8a;
+  --color-brand-pink: #db2777;
+  --color-brand-pink-soft: #ec4899;
+  --color-brand-yellow: #facc15;
+  --color-brand-yellow-soft: #fef08a;
+  --color-brand-purple: #7c3aed;
+  --color-brand-teal: #0d9488;
+  --color-brand-orange: #ea580c;
+
+  --color-surface-cream: #fffdf5;
+  --color-surface-sky: #eff6ff;
+  --color-surface-blush: #fdf2f8;
+  --color-surface-mint: #ecfdf5;
+  --color-surface-lavender: #f5f3ff;
+  --color-surface-butter: #fefce8;
+
+  --color-ink: #1e1b4b;
+  --color-ink-muted: #475569;
+
+  --font-heading: "Fredoka", "Rubik", "Segoe UI Rounded", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Playful pastel craft-card elevation */
+.craft-card {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 2px solid #f1f5f9;
+  box-shadow: 0 8px 24px -8px rgba(30, 27, 75, 0.08), 0 2px 6px -2px rgba(219, 39, 119, 0.06);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.craft-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -12px rgba(29, 78, 216, 0.16), 0 4px 12px -4px rgba(219, 39, 119, 0.12);
+}
+
+/* Instagram-style berry pink + sunny yellow price pill */
+.price-pill {
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+  color: #fef08a;
+  box-shadow: 0 6px 16px -4px rgba(219, 39, 119, 0.45);
+}
+
+/* Soft dotted craft background texture */
+.bg-craft-dots {
+  background-image: radial-gradient(rgba(29, 78, 216, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .craft-card,
+  .craft-card:hover,
+  .animate-float-slow {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}
